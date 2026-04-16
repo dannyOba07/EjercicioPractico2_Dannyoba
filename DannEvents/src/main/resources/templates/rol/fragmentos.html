@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <body>
+        <section th:fragment="encabezado" class="container py-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <h2 class="mb-1">gestion de roles</h2>
+                    <p class="text-muted mb-0">mantenimiento de roles del sistema.</p>
+                </div>
+                <a th:href="@{/rol/nuevo}" class="btn btn-primary">nuevo rol</a>
+            </div>
+        </section>
+
+        <section th:fragment="tabla" class="container">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <thead>
+                                <tr>
+                                    <th>id</th>
+                                    <th>nombre</th>
+                                    <th class="text-center">acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="r : ${roles}">
+                                    <td th:text="${r.id}"></td>
+                                    <td th:text="${r.nombre}"></td>
+                                    <td class="text-center">
+                                        <a class="btn btn-warning btn-sm" th:href="@{/rol/modificar/{id}(id=${r.id})}">editar</a>
+                                        <a class="btn btn-danger btn-sm" th:href="@{/rol/eliminar/{id}(id=${r.id})}">eliminar</a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="text-end fw-bold">total roles: <span th:text="${totalRoles}"></span></div>
+                </div>
+            </div>
+        </section>
+
+        <section th:fragment="formulario" class="container py-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+                    <h3 class="mb-3">datos del rol</h3>
+                    <form th:action="@{/rol/guardar}" th:object="${rol}" method="post">
+                        <input type="hidden" th:field="*{id}"/>
+                        <div class="mb-3">
+                            <label class="form-label">nombre</label>
+                            <input type="text" class="form-control" th:field="*{nombre}" required="true"/>
+                        </div>
+                        <button type="submit" class="btn btn-primary">guardar</button>
+                        <a th:href="@{/rol/listado}" class="btn btn-secondary">regresar</a>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </body>
+</html>

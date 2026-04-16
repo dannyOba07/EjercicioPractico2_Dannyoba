@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <body>
+
+        <section th:fragment="encabezado" class="container py-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <h2 class="mb-1">gestion de eventos</h2>
+                    <p class="text-muted mb-0">mantenimiento de eventos del sistema</p>
+                </div>
+                <a th:href="@{/eventos/nuevo}" class="btn btn-primary">nuevo evento</a>
+            </div>
+        </section>
+
+        <section th:fragment="tabla" class="container py-3">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead>
+                                <tr>
+                                    <th>id</th>
+                                    <th>nombre</th>
+                                    <th>fecha</th>
+                                    <th>capacidad</th>
+                                    <th>estado</th>
+                                    <th class="text-center">acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="e : ${eventos}">
+                                    <td th:text="${e.id}"></td>
+                                    <td th:text="${e.nombre}"></td>
+                                    <td th:text="${e.fecha}"></td>
+                                    <td th:text="${e.capacidad}"></td>
+                                    <td>
+                                        <span class="badge bg-success" th:if="${e.activo}">activo</span>
+                                        <span class="badge bg-secondary" th:unless="${e.activo}">inactivo</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <a th:href="@{/eventos/detalle/{id}(id=${e.id})}" class="btn btn-info btn-sm">detalle</a>
+                                        <a th:href="@{/eventos/modificar/{id}(id=${e.id})}" class="btn btn-warning btn-sm">editar</a>
+                                        <a th:href="@{/eventos/eliminar/{id}(id=${e.id})}" class="btn btn-danger btn-sm">eliminar</a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="text-end fw-bold">
+                        total eventos: <span th:text="${totalEventos}"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section th:fragment="formulario" class="container py-4">
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="card shadow-sm border-0">
+                        <div class="card-body p-4">
+                            <h3 class="mb-3">datos del evento</h3>
+
+                            <form th:action="@{/eventos/guardar}" th:object="${evento}" method="post">
+                                <input type="hidden" th:field="*{id}"/>
+
+                                <div class="mb-3">
+                                    <label class="form-label">nombre</label>
+                                    <input type="text" class="form-control" th:field="*{nombre}" required="true"/>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">descripcion</label>
+                                    <textarea class="form-control" rows="4" th:field="*{descripcion}" required="true"></textarea>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">fecha</label>
+                                        <input type="date" class="form-control" th:field="*{fecha}" required="true"/>
+                                    </div>
+
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">capacidad</label>
+                                        <input type="number" class="form-control" th:field="*{capacidad}" min="1" required="true"/>
+                                    </div>
+
+                                    <div class="col-md-4 mb-3 d-flex align-items-end">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" th:field="*{activo}"/>
+                                            <label class="form-check-label">activo</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary">guardar</button>
+                                <a th:href="@{/eventos/listado}" class="btn btn-secondary">regresar</a>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section th:fragment="detalle" class="container py-4">
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="card shadow-sm border-0">
+                        <div class="card-body p-4">
+                            <h3 class="mb-3">detalle del evento</h3>
+
+                            <p><strong>nombre:</strong> <span th:text="${evento.nombre}"></span></p>
+                            <p><strong>descripcion:</strong> <span th:text="${evento.descripcion}"></span></p>
+                            <p><strong>fecha:</strong> <span th:text="${evento.fecha}"></span></p>
+                            <p><strong>capacidad:</strong> <span th:text="${evento.capacidad}"></span></p>
+                            <p><strong>estado:</strong> <span th:text="${evento.activo ? 'activo' : 'inactivo'}"></span></p>
+
+                            <a th:href="@{/eventos/listado}" class="btn btn-secondary">regresar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </body>
+</html>

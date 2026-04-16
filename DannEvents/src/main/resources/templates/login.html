@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="general/fragmentos :: head"></head>
+    <body class="bg-light">
+        <header th:replace="general/fragmentos :: header"></header>
+
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-md-5">
+                    <div class="card shadow-sm border-0">
+                        <div class="card-body p-4">
+                            <h2 class="mb-4 text-center">iniciar sesion</h2>
+
+                            <div class="alert alert-success" th:if="${param.registro}">Registro realizado correctamente.</div>
+                            <div class="alert alert-danger" th:if="${param.error}">Correo o contrasena incorrectos.</div>
+                            <div class="alert alert-info" th:if="${param.logout}">Sesion finalizada.</div>
+
+                            <form th:action="@{/login}" method="post">
+                                <div class="mb-3">
+                                    <label class="form-label">correo</label>
+                                    <input type="email" name="email" class="form-control" required="true">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">contrasena</label>
+                                    <input type="password" name="password" class="form-control" required="true">
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100">ingresar</button>
+                            </form>
+
+                            <div class="text-center mt-3">
+                                <a th:href="@{/usuario/registro}">registrar usuario</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer th:replace="general/fragmentos :: footer"></footer>
+    </body>
+</html>

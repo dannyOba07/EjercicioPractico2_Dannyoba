@@ -1,0 +1,65 @@
+body {
+    background: #f5f7fb;
+    color: #1e2a35;
+}
+
+.barra-dann {
+    background: linear-gradient(90deg, #0f4c81, #1c7ed6);
+}
+
+.hero-dann {
+    background: linear-gradient(135deg, #e8f3ff, #ffffff);
+    border: 1px solid #d9e9ff;
+}
+
+.pie-dann {
+    background: #ffffff;
+    border-top: 1px solid #dbe4ee;
+    color: #51606f;
+}
+
+.card {
+    border-radius: 14px;
+}
+
+.tarjeta-dann {
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.tarjeta-dann:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(15, 76, 129, 0.08);
+}
+
+.table thead th {
+    background: #edf4fb;
+    color: #27445f;
+    border-bottom: none;
+}
+
+.table tbody tr {
+    border-color: #eef2f7;
+}
+
+.btn-primary {
+    background: #1c7ed6;
+    border-color: #1c7ed6;
+}
+
+.btn-primary:hover {
+    background: #1864ab;
+    border-color: #1864ab;
+}
+
+.btn-warning, .btn-danger, .btn-info, .btn-secondary {
+    margin-right: .2rem;
+}
+
+.tarjeta-resumen {
+    background: linear-gradient(135deg, #0f4c81, #1c7ed6);
+    color: #ffffff;
+}
+
+.texto-corto {
+    min-height: 72px;
+}
